@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>notBad</title>
+    </head>
+    <body>
+        <h2>Replace "not ... Bad " with "good"</h2>
+        <input id="sentence" placeholder="This dinner is not that bad" size="40">
+        <button onclick="run()">Convert</button>
+        <pre id="result"></pre>
+
+        <script>
+            function notBad(sentence){
+                const notIndex = sentence.indexOf('not');
+                const badIndex = sentence.indexOf('bad');
+                if(notIndex !== -1 && badIndex !== -1 && badIndex > notIndex){
+                    return sentence.slice(0,notIndex) + 'good' + sentence.slice(badIndex + 3);
+                }
+                return sentence;
+            }
+            function run(){
+                const s = document.getElementById('sentence').value || '';
+                document.getElementById('result').textContent = notBad(s);
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>plural</title>
+    </head>
+    <body>
+        <h2>Pluralize</h2>
+        <input id="noun" placeholder="cat">
+        <input id="count" type="number" placeholder="3">
+        <button onclick="run()">Pluralize</button>
+        <pre id="result"></pre>
+        <script>
+            function pluralize(noun,count){
+                const irregulars = {
+                    'child' : 'children',
+                    'person' : 'people',
+                    'mouse' : 'mice',
+                    'goose' : 'geese',
+                    'sheep' : 'sheep',
+                    'man' : 'men'
+                };
+                let pluralNoun ;
+                if(count === 1){
+                    pluralNoun = noun;
+                }
+                else if(irregulars[noun]){
+                    pluralNoun = irregulars[noun];
+                }else{
+                    pluralNoun = noun + 's';
+                }
+                return count + ' ' + pluralNoun;
+            }
+            function run(){
+                const n= document.getElementById('noun').value || '';
+                const c = Number(document.getElementById('count').value) || 0;
+                document.getElementById('result').textContent = pluralize(n,c);
+            }
+        </script>
+    </body>
+</html>

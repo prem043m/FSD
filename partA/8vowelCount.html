@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vowel Count</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+    input {
+      padding: 8px;
+      width: 300px;
+    }
+    button {
+      padding: 8px 12px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+    pre {
+      background: #f2f2f2;
+      padding: 10px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Vowel Count Program</h2>
+
+  <input id="text" type="text" placeholder="Enter a string" value="Le Tour de France">
+  <button onclick="run()">Count Vowels</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    function vowelCount(str) {
+      const vowels = { a:0, e:0, i:0, o:0, u:0 };
+
+      str.toLowerCase().split("").forEach(ch => {
+        if (vowels.hasOwnProperty(ch)) vowels[ch]++;
+      });
+
+      return vowels;
+    }
+
+    function run() {
+      const input = document.getElementById("text").value;
+      const result = vowelCount(input);
+
+      document.getElementById("output").textContent =
+        `a appears ${result.a} times\n` +
+        `e appears ${result.e} times\n` +
+        `i appears ${result.i} times\n` +
+        `o appears ${result.o} times\n` +
+        `u appears ${result.u} times`;
+    }
+
+    // Auto-run once (optional)
+    run();
+  </script>
+
+</body>
+</html>

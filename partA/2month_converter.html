@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>month_converter</title>
+        <style>
+            body{
+                font-family:Arial,sans-serif;
+                background:#f4f7fb;
+                display:flex;
+                flex-direction:column;
+                align-items:center;
+                padding:20px;
+            }
+            .box{
+                margin:10px 0;
+                padding: 20px 25px;
+                border-radius: 10px;
+                width:320px;
+                box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+                text-align:center;
+            }
+            h1{
+                margin-bottom:15px;
+                font-size:1.5rem;
+                color:#333;
+            }
+            input{
+                width: 75%;
+                padding: 10px;
+                border-radius: 6px;
+                border: 1px solid #ccc;
+                font-size: 1rem;
+                margin-bottom: 12px;
+            }
+            button{
+                background: #ccc;
+                border: 1px solid #bbb;
+                border-radius:6px;
+                padding:10px;
+                font-size:1rem;
+                cursor:pointer;  
+            }
+            button:hover{
+                background: red;
+            }
+            pre{
+                background-color: #f0f2f5;
+                padding: 10px;
+                border-radius:6px;
+                margin-top:12px;
+                min-height:20px;
+                white-space:pre-wrap;
+                font-size:0.95rem;
+        }
+        </style>
+    </head>
+    <body>
+        <h2>Month Converter</h2>
+        <input id="num" type="number" min="1" max="12" placeholder="5">
+        <button onclick="run()">Get Month</button>
+        <pre id="result"></pre>
+        <script>
+            function monthConverter(){
+                const months = ['January','February','March','April','May','June','Jully','August','September','October','November','December'];
+                return function(num){
+                    if(isNaN(num) || num < 1 || num > 12 ){
+                        return "BAD Number";
+                    }
+                    num = Math.floor(num);
+                    return months[num-1];
+                };
+                
+            }
+            const GetMonth = monthConverter();
+            function run(){
+                const val = Number(document.getElementById('num').value);
+                document.getElementById("result").textContent = GetMonth(val);
+            }
+        </script>
+    </body>
+</html>

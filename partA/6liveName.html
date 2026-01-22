@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Live Name Update</title>
+
+    <!-- Local React CDN -->
+    <script src="react/react.development.js"></script>
+    <script src="react/react-dom.development.js"></script>
+    <script src="react/babel.min.js"></script>
+
+    <style>
+      body {
+        font-family: Arial;
+        padding: 20px;
+      }
+
+      input {
+        padding: 8px;
+        font-size: 16px;
+        width: 250px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      class LiveName extends React.Component {
+        constructor() {
+          super();
+          this.state = {
+            name: ""
+          };
+        }
+
+        handleChange(event) {
+          this.setState({
+            name: event.target.value
+          });
+        }
+
+        render() {
+          return (
+            <div>
+              <h2>Enter Your Name</h2>
+              <input
+                type="text"
+                placeholder="Type your name"
+                onChange={(e) => this.handleChange(e)}
+              />
+              <h1>{this.state.name}</h1>
+            </div>
+          );
+        }
+      }
+
+      ReactDOM.render(<LiveName />, document.getElementById("root"));
+    </script>
+  </body>
+</html>

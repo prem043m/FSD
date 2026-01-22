@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>ACadamic</title>
+    </head>
+    <body>
+        <h2>Student Marks</h2>
+        <input id="usn" placeholder="USN">
+        <input id="subCode" placeholder="subCode" >
+        <input id="subName" placeholder="Sub Name">
+        <input id="cie" type="number" placeholder="CIE">
+        <input id="see" type="number" placeholder="SEE">
+        <button onclick="run()">Calculate</button>
+        <pre id="result"></pre>
+        <script>
+            function Student(usn, subCode, subName){
+                let cieMarks =0;
+                let seeMarks =0;
+
+                return {
+                    setMarks : function(cie,see){
+                        cieMarks = cie;
+                        seeMarks = see;
+                    },
+                    getTotal : function(){
+                        return cieMarks + seeMarks;
+                    },
+                    display : function(){
+                        return 'USN : ' + usn + '\n' + 'subject : ' + subCode + ' ' + subName + '\n' + 'total Marks : ' +this.getTotal();
+                    }
+                };
+            }
+            function run(){
+                const s = Student(
+                    document.getElementById('usn').value,
+                    document.getElementById('subCode').value,
+                    document.getElementById('subName').value
+                );
+                s.setMarks(
+                    Number(document.getElementById('cie').value) || 0,
+                    Number(document.getElementById('see').value) || 0
+                );
+                document.getElementById('result').textContent = s.display();
+            }
+        </script>
+    </body>
+</html>
